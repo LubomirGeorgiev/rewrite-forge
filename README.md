@@ -151,3 +151,23 @@ pnpm lint
 # Auto-fix lint issues
 pnpm lint:fix
 ```
+
+## Future Enhancements (If I had more time)
+
+- **Rate limiting and abuse prevention**: Sliding-window/token-bucket per IP and per API key, burst handling, and global concurrency caps to protect upstream LLMs.
+- **Authentication and multi-tenancy**: First-class API keys, per-tenant quotas, usage metering, and model access policies; optional JWT support.
+- **Idempotency and retries**: Idempotency keys for `POST /v1/rewrite`, exponential backoff with jitter, and request deduplication in Redis.
+- **Provider resilience**: Sensible timeouts, circuit breakers, and automatic failover between providers; hedged requests for tail-latency reduction.
+- **Streaming responses**: Optional SSE/HTTP chunked streaming for faster TTFB; client cancellation and partial-result semantics.
+- **Prompt safety and content controls**: Input/output moderation, prompt shielding, jailbreak-detection heuristics, and audit trails for flagged events.
+- **Deep observability**: OpenTelemetry traces, structured logs with correlation IDs, RED/USE metrics, p50/p95/p99 latency dashboards, SLOs and error budgets.
+- **Cost governance**: Per-tenant budget caps, cost attribution by provider/model, adaptive model selection (quality/latency/cost-aware), and scheduled reports.
+- **Cache hardening**: Stampede protection (single-flight), background refresh, probabilistic early expiration, and TTL tuning per style/model.
+- **Performance and load testing**: k6/Gatling scenarios, baseline throughput and tail-latency tracking, regression gates in CI.
+- **Security posture**: Stricter CORS and security headers, request size limits, dependency and container scanning, and managed secrets.
+- **Data privacy and compliance**: PII redaction before provider calls, encryption at rest/in transit, regional routing, and configurable retention policies.
+- **Operational maturity**: Blue/green and canary deploys, feature flags for model rollouts, chaos experiments for provider outages, and runbooks.
+- **Async workflows**: Queue-based batch rewrites with webhooks/callbacks, backpressure-aware workers, and dead-letter queues.
+- **Redis reliability**: HA (Sentinel/Cluster), persistence tuning (AOF/RDB), connection pooling, and eviction policy validation.
+- **SDKs and examples**: Lightweight TypeScript/Python SDKs, Postman collection, and a small web demo with live streaming.
+- **Contract and e2e tests**: OpenAPI contract tests across versions and smoke tests against a staged environment.
