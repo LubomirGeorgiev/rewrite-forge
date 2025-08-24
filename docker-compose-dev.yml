@@ -1,0 +1,8 @@
+name: rewrite-forge-dev
+
+include:
+  - docker-compose.services.yml
+
+networks:
+  app-network:
+    driver: bridge

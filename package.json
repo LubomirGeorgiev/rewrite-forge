@@ -1,0 +1,45 @@
+{
+  "name": "rewrite-forge",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n \"docker,node-dev-server\" \"docker compose -f docker-compose-dev.yml up\" \"tsx watch src/index.ts\"",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run --exclude=\"**/*.integration.test.ts\"",
+    "test:integration": "concurrently -n \"docker,app,integ-tests\" \"docker compose -f docker-compose-dev.yml up -d\" \"tsx src/index.ts\" \"wait-on tcp:localhost:6379 tcp:localhost:3000 && NODE_ENV=integration vitest run src/**/*.integration.test.ts\"",
+    "test:coverage": "vitest run --coverage --exclude=\"**/*.integration.test.ts\"",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "@hono/node-server": "^1.18.1",
+    "@hono/zod-validator": "^0.7.2",
+    "@scalar/hono-api-reference": "^0.9.13",
+    "dotenv": "^17.2.1",
+    "hono": "^4.8.12",
+    "hono-openapi": "^0.4.8",
+    "ioredis": "^5.7.0",
+    "openai": "^5.15.0",
+    "zod": "^3.23.8",
+    "zod-openapi": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.34.0",
+    "@types/node": "^20.11.17",
+    "@types/supertest": "^6.0.3",
+    "@vitest/coverage-v8": "3.2.4",
+    "@vitest/ui": "^3.2.4",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.34.0",
+    "globals": "^16.3.0",
+    "supertest": "^7.1.4",
+    "tsx": "^4.7.1",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.40.0",
+    "vitest": "^3.2.4",
+    "wait-on": "^8.0.1"
+  }
+}
